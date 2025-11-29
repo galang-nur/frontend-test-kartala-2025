@@ -1,0 +1,1 @@
+export { fetchUsers, fetchUserById, fetchUserPosts } from './users.api';

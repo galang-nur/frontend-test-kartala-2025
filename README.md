@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# User Management System --- Frontend (Next.js 16 + Tailwind CSS 4 + React Query)
 
-## Getting Started
+Repository ini merupakan implementasi frontend sebagai bagian dari
+**Technical Test Frontend Kartala 2025**. Aplikasi dibangun dengan
+Next.js 16 menggunakan App Router, ditambahkan Tailwind CSS 4 sebagai
+styling system, dan React Query (Tanstack) sebagai data layer utama. Arsitektur
+menggunakan pendekatan feature-based untuk menjaga modularitas dan
+skalabilitas.
 
-First, run the development server:
+## Fitur Utama
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- Next.js 16 App Router
+- Tailwind CSS 4 dengan design token border
+- React Query (TanStack Query) untuk data fetching dan caching
+- Arsitektur feature-based
+- Dynamic routing `/users/[id]`
+- Komponen UI reusable termasuk skeleton loader
+- Middleware redirect dari `/` ke `/users`
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Prasyarat
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Node.js 18 atau versi terbaru
+- npm atau yarn
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Cara Menjalankan Proyek
 
-## Learn More
+<!-- NOTE: Karena URL bersifat publik (jsonplaceholder), saya memberitahu-kan lewat dokumentasi ini -->
 
-To learn more about Next.js, take a look at the following resources:
+1.  Install dependencies:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+        npm install
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+2.  Buat file .env.local dan set:
 
-## Deploy on Vercel
+        NEXT_PUBLIC_API_BASE_URL=https://jsonplaceholder.typicode.com
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+3.  Jalankan aplikasi
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+        npm run dev
+
+4.  Akses aplikasi melalui:
+
+        http://localhost:3000
+
+## Struktur Fitur Pengguna
+
+- `/`\
+  Menampilkan daftar pengguna serta pencarian berdasarkan nama.
+
+- `/users/[id]`\
+  Menampilkan detail pengguna dan daftar posting terkait.
+
+Data diambil dari API publik:
+
+    https://jsonplaceholder.typicode.com
+
+## Data Fetching
+
+Aplikasi menggunakan Tanstack React Query. Setiap bagian fitur memiliki hook
+seperti: - `useUsers` - `useUser` - `useUserPosts` - `useUserSearch`
+
+Dokumentasi ini merupakan bagian dari pengerjaan **Technical Test Frontend Kartala 2025**.
