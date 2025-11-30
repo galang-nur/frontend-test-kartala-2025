@@ -1,4 +1,4 @@
-# User Management System --- Frontend (Next.js 16 + Tailwind CSS 4 + React Query)
+# User Management System --- Frontend (Next.js 16 + Tailwind CSS 4 + Tanstack React Query)
 
 Repository ini merupakan implementasi frontend sebagai bagian dari
 **Technical Test Frontend Kartala 2025**. Aplikasi dibangun dengan
@@ -15,7 +15,8 @@ skalabilitas.
 - Arsitektur feature-based
 - Dynamic routing `/users/[id]`
 - Komponen UI reusable termasuk skeleton loader
-- Middleware redirect dari `/` ke `/users`
+- Axios sebagai HTTP client untuk melakukan request ke API
+- Lucide React untuk icon
 
 ## Prasyarat
 
